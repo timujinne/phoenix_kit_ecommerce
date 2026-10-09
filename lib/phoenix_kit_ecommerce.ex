@@ -49,6 +49,7 @@ defmodule PhoenixKitEcommerce do
   alias PhoenixKit.Modules.Languages.DialectMapper
   alias PhoenixKit.Settings
   alias PhoenixKit.Users.Auth
+  alias PhoenixKit.Utils.CountryData
   alias PhoenixKit.Utils.Date, as: UtilsDate
   alias PhoenixKit.Utils.Routes
   alias PhoenixKit.Utils.UUID, as: UUIDUtils
@@ -262,6 +263,66 @@ defmodule PhoenixKitEcommerce do
       _ -> :cart
     end
   end
+
+  @doc """
+  The country a checkout starts with while the cart has none of its own.
+
+  Taken from the shop's own settings, never guessed: the company country
+  (Settings → Organization), then `shop_default_tax_country`, then the one
+  country every active shipping method is limited to (when they all share
+  the same single country, any other default would leave the buyer with no
+  method to pick), then the first of `country_select_priority`. `nil` when
+  none of them says anything — the buyer chooses.
+  """
+  @spec default_checkout_country() :: String.t() | nil
+  def default_checkout_country do
+    Enum.find_value(
+      [
+        &company_country/0,
+        &Policy.default_tax_country/0,
+        &shipping_methods_country/0,
+        &priority_country/0
+      ],
+      fn source -> source.() |> country_code() end
+    )
+  end
+
+  defp company_country do
+    case CountryData.get_company_info() do
+      %{"country" => country} -> country
+      _ -> nil
+    end
+  rescue
+    _ -> nil
+  end
+
+  defp shipping_methods_country do
+    case [active: true]
+         |> list_shipping_methods()
+         |> Enum.map(&(&1.countries || []))
+         |> Enum.uniq() do
+      [[country]] -> country
+      _ -> nil
+    end
+  rescue
+    _ -> nil
+  end
+
+  defp priority_country do
+    "country_select_priority"
+    |> Settings.get_setting_cached("")
+    |> CountryData.parse_priority()
+    |> List.first()
+  rescue
+    _ -> nil
+  end
+
+  defp country_code(value) when is_binary(value) do
+    code = value |> String.trim() |> String.upcase()
+    if String.match?(code, ~r/\A[A-Z]{2}\z/), do: code
+  end
+
+  defp country_code(_), do: nil
 
   @notify_setting_keys %{
     cart_first_item: "shop_notify_cart_first_item",
