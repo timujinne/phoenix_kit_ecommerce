@@ -78,6 +78,8 @@ defmodule PhoenixKitEcommerce.Web.CartPage do
   end
 
   defp mount_with_cart(socket, cart, session_id, current_language) do
+    cart = refresh_pay_on_delivery_shipping(cart)
+
     # Subscribe to cart events for real-time sync across tabs
     if connected?(socket) do
       Events.subscribe_to_cart(cart)
@@ -703,7 +705,7 @@ defmodule PhoenixKitEcommerce.Web.CartPage do
                         <span class="text-error">{gettext("Not available")}</span>
                       <% @shipping_pending -> %>
                         <span class="text-base-content/50">{gettext("To be calculated")}</span>
-                      <% ShippingMethod.pay_on_delivery?(@cart.shipping_method) -> %>
+                      <% PriceDisplay.cart_shipping_pay_on_delivery?(@cart) -> %>
                         <span>{gettext("Paid on delivery")}</span>
                       <% Decimal.compare(@cart.shipping_amount || Decimal.new("0"), Decimal.new("0")) == :eq -> %>
                         <span class="text-success">{gettext("FREE")}</span>
@@ -729,9 +731,9 @@ defmodule PhoenixKitEcommerce.Web.CartPage do
 
                   <div class="divider my-2"></div>
 
-                  <div class="flex justify-between text-lg font-bold">
+                  <div id="cart-summary-total" class="flex justify-between text-lg font-bold">
                     <span>{gettext("Total")}</span>
-                    <span id="cart-summary-total">
+                    <span>
                       <span :if={@shipping_pending}>≈</span>
                       {format_price(@cart.total, @currency)}
                     </span>
@@ -760,8 +762,7 @@ defmodule PhoenixKitEcommerce.Web.CartPage do
                     </p>
                   <% end %>
 
-                  <%= if @requires_shipping && @cart.shipping_method_uuid &&
-                           ShippingMethod.pay_on_delivery?(@cart.shipping_method) do %>
+                  <%= if @requires_shipping && PriceDisplay.cart_shipping_pay_on_delivery?(@cart) do %>
                     <p id="cart-shipping-pay-on-delivery-note" class="text-xs text-base-content/60">
                       {gettext(
                         "Shipping is not included in this total: you pay the carrier at their rates on delivery."
@@ -812,6 +813,17 @@ defmodule PhoenixKitEcommerce.Web.CartPage do
        do: not ShippingMethod.pay_on_delivery?(cart.shipping_method)
 
   defp shipping_pending?(_assigns), do: false
+
+  # A method switched to pay-on-delivery after this cart picked it leaves
+  # the old fee in the cart's stored totals. A failed refresh (the cart was
+  # converted meanwhile) keeps the cart as loaded; the summary then shows
+  # the amount it actually holds - see `PriceDisplay.cart_shipping_pay_on_delivery?/1`.
+  defp refresh_pay_on_delivery_shipping(cart) do
+    case Shop.refresh_pay_on_delivery_shipping(cart) do
+      {:ok, refreshed} -> refreshed
+      _ -> cart
+    end
+  end
 
   defp generate_session_id do
     :crypto.strong_rand_bytes(32) |> Base.url_encode64(padding: false)
