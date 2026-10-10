@@ -6025,12 +6025,13 @@ msgstr "Оплата при отриманні за тарифами перев�
 #: lib/phoenix_kit_ecommerce/web/user_order_details.html.heex:128
 #, elixir-autogen, elixir-format
 msgid "Shipping is not included in this total: you pay the carrier at their rates on delivery."
-msgstr "Доставку не враховано в цій сумі: ви оплачуєте її перевізнику за його тарифами при отриманні."
+msgstr "Доставка не входить до цієї суми: ви сплачуєте її перевізнику за його тарифами при отриманні."
 
 #: lib/phoenix_kit_ecommerce/web/shipping_method_form.ex:244
 #, elixir-autogen, elixir-format
 msgid "The customer pays the carrier at their rates on delivery. The shop charges nothing for shipping: the price is saved as 0 and the free-shipping threshold is cleared."
-msgstr "Покупець оплачує доставку перевізнику за його тарифами при отриманні. Магазин не бере плати за доставку: ціна зберігається як 0, а поріг безкоштовної доставки скидається."
+msgstr "Покупець сплачує доставку перевізнику за його тарифами при отриманні. Магазин нічого не бере за доставку: ціна зберігається як 0, а поріг безкоштовної доставки скидається."
+
 
 #: lib/phoenix_kit_ecommerce/web/checkout_page.ex:1415
 #, elixir-autogen, elixir-format
