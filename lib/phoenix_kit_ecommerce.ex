@@ -264,6 +264,8 @@ defmodule PhoenixKitEcommerce do
     end
   end
 
+  @fallback_checkout_country "EE"
+
   @doc """
   The country a checkout starts with while the cart has none of its own.
 
@@ -271,10 +273,10 @@ defmodule PhoenixKitEcommerce do
   (Settings → Organization), then `shop_default_tax_country`, then the one
   country every active shipping method is limited to (when they all share
   the same single country, any other default would leave the buyer with no
-  method to pick), then the first of `country_select_priority`. `nil` when
-  none of them says anything — the buyer chooses.
+  method to pick), then the first of `country_select_priority`. When none
+  of them says anything, `"EE"` — the default checkout has always started on.
   """
-  @spec default_checkout_country() :: String.t() | nil
+  @spec default_checkout_country() :: String.t()
   def default_checkout_country do
     Enum.find_value(
       [
@@ -283,6 +285,7 @@ defmodule PhoenixKitEcommerce do
         &shipping_methods_country/0,
         &priority_country/0
       ],
+      @fallback_checkout_country,
       fn source -> source.() |> country_code() end
     )
   end

@@ -1,9 +1,9 @@
 defmodule PhoenixKitEcommerce.Web.CheckoutDefaultCountryTest do
   @moduledoc """
   The country a checkout starts with when the cart has none: it comes from the
-  shop's settings (`Shop.default_checkout_country/0`), never from a hardcoded
-  code — a hardcoded "EE" once left a UA-only shop with no shipping method to
-  offer on every new cart.
+  shop's settings (`Shop.default_checkout_country/0`), and falls back to "EE"
+  only when they say nothing — a hardcoded "EE" once left a UA-only shop with
+  no shipping method to offer on every new cart.
   """
 
   use PhoenixKitEcommerce.LiveCase, async: false
@@ -12,8 +12,8 @@ defmodule PhoenixKitEcommerce.Web.CheckoutDefaultCountryTest do
   alias PhoenixKitEcommerce, as: Shop
 
   describe "default_checkout_country/0" do
-    test "is nil when nothing is configured" do
-      assert Shop.default_checkout_country() == nil
+    test "is EE when nothing is configured" do
+      assert Shop.default_checkout_country() == "EE"
     end
 
     test "uses the company country first" do
@@ -43,7 +43,7 @@ defmodule PhoenixKitEcommerce.Web.CheckoutDefaultCountryTest do
     test "methods with different or open country lists say nothing" do
       shipping_method(countries: ["UA"])
       shipping_method(countries: ["PL"])
-      assert Shop.default_checkout_country() == nil
+      assert Shop.default_checkout_country() == "EE"
 
       shipping_method(countries: [])
       Settings.update_setting("country_select_priority", "UA, PL")
