@@ -479,8 +479,5 @@ ExUnit.start(
       billing_order_sync_exclude ++
       api_exclude ++
       canonical_urls_exclude ++
-      trigram_exclude ++
-      analytics_exclude ++
-      mcp_exclude ++
-      replay_exclude
+      trigram_exclude ++ analytics_exclude ++ mcp_exclude ++ replay_exclude
 )
