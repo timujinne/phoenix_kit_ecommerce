@@ -76,6 +76,8 @@ defmodule PhoenixKitEcommerce.Web.Settings do
       |> assign(:name_prefixes, Enum.join(NamePrefix.prefixes(), ", "))
       |> assign(:hide_zero_decimals, Helpers.hide_zero_decimals?())
       |> assign(:require_phone, Shop.require_phone_at_checkout?())
+      |> assign(:guest_account_mode, Shop.guest_account_mode())
+      |> assign(:magic_link_login?, PhoenixKitWeb.Users.Auth.magic_link_login_enabled?())
       |> assign(:category_icon_mode, get_category_icon_mode())
       |> assign(:sidebar_show_categories, get_sidebar_show_categories())
       |> assign(:sidebar_enabled, Helpers.sidebar_enabled?())
@@ -397,6 +399,13 @@ defmodule PhoenixKitEcommerce.Web.Settings do
   def handle_event("toggle_require_phone", params, socket) do
     Authz.authorize(socket, :manage_settings, fn ->
       gated_event("toggle_require_phone", params, socket)
+    end)
+  end
+
+  @impl true
+  def handle_event("toggle_guest_account_mode", params, socket) do
+    Authz.authorize(socket, :manage_settings, fn ->
+      gated_event("toggle_guest_account_mode", params, socket)
     end)
   end
 
@@ -1942,6 +1951,36 @@ defmodule PhoenixKitEcommerce.Web.Settings do
             <div class="divider"></div>
 
             <div>
+              <h3 class="font-medium mb-1">{gettext("Guest accounts")}</h3>
+              <p class="text-sm text-base-content/60 mb-3">
+                {gettext(
+                  "Off: every guest order creates an account and sends a confirmation email. On: a guest gets an account only by ticking \"Create an account\", and then one sign-in link that confirms the address. Needs sign-in links (magic link) to be on in the authentication settings; while they are off, guests order without an account."
+                )}
+              </p>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  class="checkbox checkbox-primary"
+                  id="toggle-shop-guest-account-opt-in"
+                  checked={@guest_account_mode == :opt_in}
+                  phx-click="toggle_guest_account_mode"
+                />
+                <span>{gettext("Create a guest's account only when they ask")}</span>
+              </label>
+              <p
+                :if={@guest_account_mode == :opt_in and not @magic_link_login?}
+                id="shop-guest-account-magic-link-off"
+                class="text-sm text-warning mt-2"
+              >
+                {gettext(
+                  "Sign-in links are off in the authentication settings, so no guest gets an account: every guest order is placed without one."
+                )}
+              </p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div>
               <h3 class="font-medium mb-1">{gettext("Catalogue vocabulary")}</h3>
               <p class="text-sm text-base-content/60 mb-3">
                 {gettext(
@@ -2486,6 +2525,32 @@ defmodule PhoenixKitEcommerce.Web.Settings do
 
       {:error, _} ->
         {:noreply, put_flash(socket, :error, gettext("Failed to update price format"))}
+    end
+  end
+
+  defp gated_event("toggle_guest_account_mode", _params, socket) do
+    {mode, value} =
+      if socket.assigns.guest_account_mode == :opt_in,
+        do: {:always, "always"},
+        else: {:opt_in, "opt_in"}
+
+    case Settings.update_setting("shop_guest_account_mode", value) do
+      {:ok, _} ->
+        Activity.log("shop.guest_account_mode_changed",
+          actor_uuid: Activity.actor_uuid(socket),
+          actor_role: Activity.actor_role(socket),
+          resource_type: "setting",
+          metadata: %{"guest_account_mode" => value}
+        )
+
+        {:noreply,
+         socket
+         |> assign(:guest_account_mode, mode)
+         |> put_flash(:info, gettext("Guest account setting updated"))}
+
+      {:error, _} ->
+        {:noreply,
+         put_flash(socket, :error, gettext("Failed to update the guest account setting"))}
     end
   end
 

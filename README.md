@@ -593,6 +593,7 @@ unprefixed names that the code never read.)
 | `shop_related_fallback` | string | `"off"` | `"off"` or `"category"`: when a product has no related products to show, list others of its category. Read through `PhoenixKitEcommerce.RelatedProducts` |
 | `shop_related_limit` | integer | `4` | Products the "You may also like" block shows, 1–12 |
 | `shop_require_phone_at_checkout` | boolean | `false` | Require a phone number at checkout, for new details and saved profiles alike. Read through `PhoenixKitEcommerce.require_phone_at_checkout?/0` |
+| `shop_guest_account_mode` | string | `"always"` | `"always"`: every guest order creates an account and sends a confirmation email. `"opt_in"`: only a guest who ticks "Create an account" gets one, with one sign-in link (needs core's `magic_link_login_enabled`). Read through `PhoenixKitEcommerce.guest_account_mode/0` |
 | `api_confirm_price_change_pct` | integer | `30` | Admin API: a price move above this percent needs a confirmation. Not `shop_`-prefixed |
 
 `shop_catalog_vocabulary` exists because a shop selling colour grading reads

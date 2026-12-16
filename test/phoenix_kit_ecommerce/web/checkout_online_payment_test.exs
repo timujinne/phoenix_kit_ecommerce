@@ -275,6 +275,45 @@ defmodule PhoenixKitEcommerce.Web.CheckoutOnlinePaymentTest do
       assert render(view) =~ "Order Confirmed!"
     end
 
+    test "the page of an order without an account turns into the confirmation by itself",
+         ctx do
+      poll_every(20, 5_000)
+      order = accountless_order!(ctx, "accountless-paying-session")
+
+      {:ok, view, _html} =
+        live(
+          guest_conn("accountless-paying-session"),
+          "/checkout/complete/#{order.uuid}?payment=success"
+        )
+
+      assert has_element?(view, "#payment-processing")
+
+      # No broadcast: billing has no topic of its own for this order.
+      put_status!(order, "paid")
+
+      eventually(fn -> refute has_element?(view, "#awaiting-payment") end)
+      assert render(view) =~ "Order Confirmed!"
+    end
+
+    test "the page of an order without an account stops looking, and says to reload", ctx do
+      poll_every(10, 50)
+      order = accountless_order!(ctx, "accountless-waiting-session")
+
+      {:ok, view, _html} =
+        live(
+          guest_conn("accountless-waiting-session"),
+          "/checkout/complete/#{order.uuid}?payment=success"
+        )
+
+      eventually(fn -> assert has_element?(view, "#payment-poll-expired") end)
+      refute has_element?(view, "#payment-processing")
+
+      put_status!(order, "paid")
+      Process.sleep(100)
+
+      assert has_element?(view, "#awaiting-payment")
+    end
+
     test "a cancelled order is not shown as confirmed", ctx do
       order = online_order!(ctx)
 
@@ -452,6 +491,45 @@ defmodule PhoenixKitEcommerce.Web.CheckoutOnlinePaymentTest do
       })
 
     order
+  end
+
+  # An order with no user at all: a guest who asked for no account.
+  defp accountless_order!(%{option: option}, session_id) do
+    {:ok, order} =
+      Billing.create_order(nil, %{
+        "total" => Decimal.new("10.00"),
+        "currency" => "USD",
+        "status" => "pending",
+        "payment_option_uuid" => option.uuid,
+        "billing_snapshot" => %{"email" => "accountless@example.com"},
+        "line_items" => [
+          %{"name" => "Thing", "quantity" => 1, "unit_price" => "10.00", "total" => "10.00"}
+        ],
+        "metadata" => %{"source" => "shop_checkout", "session_id" => session_id}
+      })
+
+    order
+  end
+
+  defp poll_every(every_ms, for_ms) do
+    Application.put_env(:phoenix_kit_ecommerce, :order_page_poll,
+      every_ms: every_ms,
+      for_ms: for_ms
+    )
+
+    on_exit(fn -> Application.delete_env(:phoenix_kit_ecommerce, :order_page_poll) end)
+  end
+
+  defp eventually(assertion, tries \\ 100) do
+    assertion.()
+  rescue
+    error in ExUnit.AssertionError ->
+      if tries > 1 do
+        Process.sleep(20)
+        eventually(assertion, tries - 1)
+      else
+        reraise error, __STACKTRACE__
+      end
   end
 
   defp guest_conn(session_id) do
