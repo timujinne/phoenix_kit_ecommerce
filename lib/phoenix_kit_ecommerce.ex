@@ -6964,6 +6964,8 @@ defmodule PhoenixKitEcommerce do
             # Stored line text is resolved in the locale of the process
             # converting the cart - the buyer's - like the description below.
             "name" => gettext("Shipping: %{method}", method: cart.shipping_method.name),
+            # The method alone, for text that has its own "Shipping" label.
+            "method_name" => cart.shipping_method.name,
             "description" => shipping_line_description(cart.shipping_method, pay_on_delivery?),
             "quantity" => 1,
             "unit_price" => Decimal.to_string(cart.shipping_amount || Decimal.new(0)),

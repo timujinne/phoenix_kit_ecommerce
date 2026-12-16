@@ -104,6 +104,38 @@ defmodule PhoenixKitEcommerce.OrderEmailsShippedTest do
     end
   end
 
+  test "names the shipping method once, a line stored before method_name too" do
+    {:ok, order} =
+      Billing.create_order(fixture_user(), %{
+        "total" => Decimal.new("25.00"),
+        "subtotal" => Decimal.new("20.00"),
+        "currency" => "EUR",
+        "status" => "paid",
+        "billing_snapshot" => %{
+          "first_name" => "Jane",
+          "last_name" => "Doe",
+          "email" => "jane@example.com",
+          "address_line1" => "Pikk 1",
+          "city" => "Tallinn",
+          "country" => "EE"
+        },
+        "line_items" => [
+          %{"type" => "product", "name" => "Vase", "quantity" => 1, "total" => "20.00"},
+          %{"type" => "shipping", "name" => "Shipping: Post", "quantity" => 1, "total" => "5.00"}
+        ],
+        "metadata" => %{"source" => "shop_checkout", "checkout_language" => "en"}
+      })
+
+    assert :ok = deliver(order, shipment!(order, %{carrier_label: "Omniva"}))
+
+    assert_received {:email, mail}
+
+    for body <- [mail.text_body, mail.html_body] do
+      assert body =~ ~r/Delivery:(<\/strong>)?\s*Post — Pikk 1, Tallinn, EE/
+      refute body =~ "Shipping: Post"
+    end
+  end
+
   test "a shipment already delivered when it goes says so", %{order: order} do
     shipment = shipment!(order, %{status: "delivered", carrier_label: "Omniva"})
 

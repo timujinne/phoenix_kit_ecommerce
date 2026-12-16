@@ -919,7 +919,7 @@ msgstr "Цифровий товар"
 msgid "Digital Products"
 msgstr "Цифрові товари"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:319
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:325
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:834
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:493
 #: lib/phoenix_kit_ecommerce/web/checkout_page.ex:2649
@@ -2306,7 +2306,7 @@ msgstr "Фільтри вітрини"
 msgid "Storefront filter updated"
 msgstr "Фільтр вітрини оновлено"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:316
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:322
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:480
 #: lib/phoenix_kit_ecommerce/web/claim_html.ex:81
 #: lib/phoenix_kit_ecommerce/web/user_order_details.html.heex:100
@@ -2324,7 +2324,7 @@ msgstr "Підтримувані формати: Shopify, Prom.ua (визнач�
 msgid "Tags:"
 msgstr "Теги:"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:317
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:323
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:841
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:486
 #: lib/phoenix_kit_ecommerce/web/checkout_page.ex:2642
@@ -2383,7 +2383,7 @@ msgstr "Назва"
 msgid "Title:"
 msgstr "Назва:"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:320
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:326
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:849
 #: lib/phoenix_kit_ecommerce/web/carts.ex:158
 #: lib/phoenix_kit_ecommerce/web/carts.ex:177
@@ -4085,7 +4085,7 @@ msgstr "Не вдалося створити замовлення. Спробу�
 msgid "Insufficient stock (only %{count} available).\nPlease reduce quantity."
 msgstr "Недостатньо на складі (доступно лише %{count}).\nЗменште кількість."
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:369
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:375
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:873
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:507
 #: lib/phoenix_kit_ecommerce/web/checkout_page.ex:2678
@@ -6256,7 +6256,7 @@ msgstr "Тестовий магазин"
 msgid "Carrier rates, paid on delivery"
 msgstr "За тарифами перевізника, оплата при отриманні"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:305
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:311
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:749
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:823
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:453
@@ -6276,7 +6276,7 @@ msgstr "Оплата при отриманні"
 msgid "Paid on delivery at carrier rates"
 msgstr "Оплата при отриманні за тарифами перевізника"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:371
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:377
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:881
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:513
 #: lib/phoenix_kit_ecommerce/web/checkout_page.ex:2684
@@ -7624,6 +7624,7 @@ msgid "Set price adjustment for each option (use 0 for no change)"
 msgstr "Задайте надбавку до ціни для кожного значення (0 — без змін)"
 
 #: lib/phoenix_kit_ecommerce.ex:6966
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:436
 #, elixir-autogen, elixir-format
 msgid "Shipping: %{method}"
 msgstr "Доставка: %{method}"
@@ -8284,7 +8285,7 @@ msgstr "Ел. пошта: {{customer_email}}"
 msgid "Hello {{customer_name}},"
 msgstr "Вітаємо, {{customer_name}}!"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:442
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:513
 #, elixir-autogen, elixir-format
 msgid "New order for the shop"
 msgstr "Нове замовлення для магазину"
@@ -8305,7 +8306,7 @@ msgstr "Це не адреса електронної пошти: %{addresses}"
 msgid "Open the order: {{admin_order_url}}"
 msgstr "Відкрити замовлення: {{admin_order_url}}"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:432
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:503
 #, elixir-autogen, elixir-format
 msgid "Order confirmation"
 msgstr "Підтвердження замовлення"
@@ -8315,7 +8316,7 @@ msgstr "Підтвердження замовлення"
 msgid "Order emails"
 msgstr "Листи про замовлення"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:437
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:508
 #, elixir-autogen, elixir-format
 msgid "Order paid"
 msgstr "Замовлення оплачено"
@@ -8341,17 +8342,17 @@ msgstr "Зберегти адреси"
 msgid "Sent automatically, whatever each user's notification preferences say. The templates can be previewed and overridden like the other emails."
 msgstr "Надсилаються автоматично, незалежно від налаштувань сповіщень користувачів. Шаблони можна переглянути й перевизначити, як і інші листи."
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:438
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:509
 #, elixir-autogen, elixir-format
 msgid "Sent to the buyer when an order becomes paid."
 msgstr "Надсилається покупцю, коли замовлення оплачено."
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:433
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:504
 #, elixir-autogen, elixir-format
 msgid "Sent to the buyer when an order is placed, unless it awaits online payment."
 msgstr "Надсилається покупцю під час оформлення замовлення, якщо воно не очікує онлайн-оплати."
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:443
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:514
 #, elixir-autogen, elixir-format
 msgid "Sent to the shop's order email addresses when an order is placed, or paid if it waited for online payment."
 msgstr "Надсилається на адреси магазину для замовлень під час оформлення замовлення або під час оплати, якщо воно очікувало онлайн-оплати."
@@ -9137,12 +9138,12 @@ msgstr "Номер відстеження: {{tracking_number}}"
 msgid "Track your parcel: {{tracking_url}}"
 msgstr "Відстежити посилку: {{tracking_url}}"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:449
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:520
 #, elixir-autogen, elixir-format
 msgid "Order shipped"
 msgstr "Замовлення надіслано"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:450
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:521
 #, elixir-autogen, elixir-format
 msgid "Sent to the buyer once per shipment, when the carrier reports the parcel on its way, with the tracking number and link."
 msgstr "Надсилається покупцю один раз на кожне відправлення, коли перевізник повідомляє, що посилка в дорозі, з номером і посиланням для відстеження."

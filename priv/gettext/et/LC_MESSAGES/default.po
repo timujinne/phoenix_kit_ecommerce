@@ -913,7 +913,7 @@ msgstr "Digitaalne toode"
 msgid "Digital Products"
 msgstr "Digitaalsed tooted"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:319
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:325
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:834
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:493
 #: lib/phoenix_kit_ecommerce/web/checkout_page.ex:2649
@@ -2300,7 +2300,7 @@ msgstr "Poe filtrid"
 msgid "Storefront filter updated"
 msgstr "Poe filter uuendatud"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:316
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:322
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:480
 #: lib/phoenix_kit_ecommerce/web/claim_html.ex:81
 #: lib/phoenix_kit_ecommerce/web/user_order_details.html.heex:100
@@ -2318,7 +2318,7 @@ msgstr "Toetatud formaadid: Shopify, Prom.ua (tuvastatakse automaatselt failipä
 msgid "Tags:"
 msgstr "Märksõnad:"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:317
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:323
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:841
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:486
 #: lib/phoenix_kit_ecommerce/web/checkout_page.ex:2642
@@ -2377,7 +2377,7 @@ msgstr "Pealkiri"
 msgid "Title:"
 msgstr "Pealkiri:"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:320
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:326
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:849
 #: lib/phoenix_kit_ecommerce/web/carts.ex:158
 #: lib/phoenix_kit_ecommerce/web/carts.ex:177
@@ -4071,7 +4071,7 @@ msgstr "Tellimuse loomine ebaõnnestus. Palun proovi uuesti."
 msgid "Insufficient stock (only %{count} available).\nPlease reduce quantity."
 msgstr "Laos ei ole piisavalt (saadaval ainult %{count}).\nPalun vähenda kogust."
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:369
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:375
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:873
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:507
 #: lib/phoenix_kit_ecommerce/web/checkout_page.ex:2678
@@ -6199,7 +6199,7 @@ msgstr "Testpood"
 msgid "Carrier rates, paid on delivery"
 msgstr "Vedaja hinnakirja järgi, tasumine kättesaamisel"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:305
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:311
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:749
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:823
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:453
@@ -6219,7 +6219,7 @@ msgstr "Tasumine kättesaamisel"
 msgid "Paid on delivery at carrier rates"
 msgstr "Tasumine kättesaamisel vedaja hinnakirja järgi"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:371
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:377
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:881
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:513
 #: lib/phoenix_kit_ecommerce/web/checkout_page.ex:2684
@@ -7562,6 +7562,7 @@ msgid "Set price adjustment for each option (use 0 for no change)"
 msgstr "Määra igale väärtusele hinnamuutus (0 tähendab muutuseta)"
 
 #: lib/phoenix_kit_ecommerce.ex:6966
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:436
 #, elixir-autogen, elixir-format
 msgid "Shipping: %{method}"
 msgstr "Tarne: %{method}"
@@ -8222,7 +8223,7 @@ msgstr "E-post: {{customer_email}}"
 msgid "Hello {{customer_name}},"
 msgstr "Tere, {{customer_name}}!"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:442
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:513
 #, elixir-autogen, elixir-format
 msgid "New order for the shop"
 msgstr "Uus tellimus poele"
@@ -8243,7 +8244,7 @@ msgstr "Ei ole e-posti aadress: %{addresses}"
 msgid "Open the order: {{admin_order_url}}"
 msgstr "Ava tellimus: {{admin_order_url}}"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:432
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:503
 #, elixir-autogen, elixir-format
 msgid "Order confirmation"
 msgstr "Tellimuse kinnitus"
@@ -8253,7 +8254,7 @@ msgstr "Tellimuse kinnitus"
 msgid "Order emails"
 msgstr "Tellimuste e-kirjad"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:437
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:508
 #, elixir-autogen, elixir-format
 msgid "Order paid"
 msgstr "Tellimus makstud"
@@ -8279,17 +8280,17 @@ msgstr "Salvesta aadressid"
 msgid "Sent automatically, whatever each user's notification preferences say. The templates can be previewed and overridden like the other emails."
 msgstr "Saadetakse automaatselt, sõltumata kasutajate teavituste eelistustest. Malle saab eelvaadata ja asendada nagu teisi e-kirju."
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:438
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:509
 #, elixir-autogen, elixir-format
 msgid "Sent to the buyer when an order becomes paid."
 msgstr "Saadetakse ostjale, kui tellimus saab makstuks."
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:433
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:504
 #, elixir-autogen, elixir-format
 msgid "Sent to the buyer when an order is placed, unless it awaits online payment."
 msgstr "Saadetakse ostjale tellimuse esitamisel, välja arvatud siis, kui see ootab veebimakset."
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:443
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:514
 #, elixir-autogen, elixir-format
 msgid "Sent to the shop's order email addresses when an order is placed, or paid if it waited for online payment."
 msgstr "Saadetakse poe tellimuste e-posti aadressidele tellimuse esitamisel või, kui see ootas veebimakset, selle laekumisel."
@@ -9071,12 +9072,12 @@ msgstr "Jälgimisnumber: {{tracking_number}}"
 msgid "Track your parcel: {{tracking_url}}"
 msgstr "Jälgi oma pakki: {{tracking_url}}"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:449
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:520
 #, elixir-autogen, elixir-format
 msgid "Order shipped"
 msgstr "Tellimus saadetud"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:450
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:521
 #, elixir-autogen, elixir-format
 msgid "Sent to the buyer once per shipment, when the carrier reports the parcel on its way, with the tracking number and link."
 msgstr "Saadetakse ostjale üks kord iga saadetise kohta, kui vedaja teatab, et pakk on teel, koos jälgimisnumbri ja lingiga."

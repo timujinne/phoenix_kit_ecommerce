@@ -915,7 +915,7 @@ msgstr "Produit numérique"
 msgid "Digital Products"
 msgstr "Produits numériques"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:319
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:325
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:834
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:493
 #: lib/phoenix_kit_ecommerce/web/checkout_page.ex:2649
@@ -2302,7 +2302,7 @@ msgstr "Filtres de la boutique"
 msgid "Storefront filter updated"
 msgstr "Filtre de la boutique mis à jour"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:316
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:322
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:480
 #: lib/phoenix_kit_ecommerce/web/claim_html.ex:81
 #: lib/phoenix_kit_ecommerce/web/user_order_details.html.heex:100
@@ -2320,7 +2320,7 @@ msgstr "Formats pris en charge : Shopify, Prom.ua (détecté automatiquement à 
 msgid "Tags:"
 msgstr "Étiquettes :"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:317
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:323
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:841
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:486
 #: lib/phoenix_kit_ecommerce/web/checkout_page.ex:2642
@@ -2379,7 +2379,7 @@ msgstr "Titre"
 msgid "Title:"
 msgstr "Titre :"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:320
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:326
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:849
 #: lib/phoenix_kit_ecommerce/web/carts.ex:158
 #: lib/phoenix_kit_ecommerce/web/carts.ex:177
@@ -4073,7 +4073,7 @@ msgstr "Échec de la création de la commande. Veuillez réessayer."
 msgid "Insufficient stock (only %{count} available).\nPlease reduce quantity."
 msgstr "Stock insuffisant (seulement %{count} disponible(s)).\nVeuillez réduire la quantité."
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:369
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:375
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:873
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:507
 #: lib/phoenix_kit_ecommerce/web/checkout_page.ex:2678
@@ -6201,7 +6201,7 @@ msgstr "Boutique de test"
 msgid "Carrier rates, paid on delivery"
 msgstr "Aux tarifs du transporteur, paiement à la livraison"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:305
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:311
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:749
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:823
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:453
@@ -6221,7 +6221,7 @@ msgstr "Paiement à la livraison"
 msgid "Paid on delivery at carrier rates"
 msgstr "Paiement à la livraison aux tarifs du transporteur"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:371
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:377
 #: lib/phoenix_kit_ecommerce/web/cart_page.ex:881
 #: lib/phoenix_kit_ecommerce/web/checkout_complete.ex:513
 #: lib/phoenix_kit_ecommerce/web/checkout_page.ex:2684
@@ -7564,6 +7564,7 @@ msgid "Set price adjustment for each option (use 0 for no change)"
 msgstr "Définissez l'ajustement de prix pour chaque valeur (0 pour aucun changement)"
 
 #: lib/phoenix_kit_ecommerce.ex:6966
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:436
 #, elixir-autogen, elixir-format
 msgid "Shipping: %{method}"
 msgstr "Livraison : %{method}"
@@ -8224,7 +8225,7 @@ msgstr "E-mail : {{customer_email}}"
 msgid "Hello {{customer_name}},"
 msgstr "Bonjour {{customer_name}},"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:442
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:513
 #, elixir-autogen, elixir-format
 msgid "New order for the shop"
 msgstr "Nouvelle commande pour la boutique"
@@ -8245,7 +8246,7 @@ msgstr "Ce n'est pas une adresse e-mail : %{addresses}"
 msgid "Open the order: {{admin_order_url}}"
 msgstr "Ouvrir la commande : {{admin_order_url}}"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:432
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:503
 #, elixir-autogen, elixir-format
 msgid "Order confirmation"
 msgstr "Confirmation de commande"
@@ -8255,7 +8256,7 @@ msgstr "Confirmation de commande"
 msgid "Order emails"
 msgstr "E-mails de commande"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:437
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:508
 #, elixir-autogen, elixir-format
 msgid "Order paid"
 msgstr "Commande payée"
@@ -8281,17 +8282,17 @@ msgstr "Enregistrer les adresses"
 msgid "Sent automatically, whatever each user's notification preferences say. The templates can be previewed and overridden like the other emails."
 msgstr "Envoyés automatiquement, quelles que soient les préférences de notification de chaque utilisateur. Les modèles peuvent être prévisualisés et remplacés comme les autres e-mails."
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:438
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:509
 #, elixir-autogen, elixir-format
 msgid "Sent to the buyer when an order becomes paid."
 msgstr "Envoyé à l'acheteur lorsqu'une commande est payée."
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:433
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:504
 #, elixir-autogen, elixir-format
 msgid "Sent to the buyer when an order is placed, unless it awaits online payment."
 msgstr "Envoyé à l'acheteur lorsqu'une commande est passée, sauf si elle attend un paiement en ligne."
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:443
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:514
 #, elixir-autogen, elixir-format
 msgid "Sent to the shop's order email addresses when an order is placed, or paid if it waited for online payment."
 msgstr "Envoyé aux adresses e-mail de commande de la boutique lorsqu'une commande est passée, ou payée si elle attendait un paiement en ligne."
@@ -9073,12 +9074,12 @@ msgstr "Numéro de suivi : {{tracking_number}}"
 msgid "Track your parcel: {{tracking_url}}"
 msgstr "Suivre votre colis : {{tracking_url}}"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:449
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:520
 #, elixir-autogen, elixir-format
 msgid "Order shipped"
 msgstr "Commande expédiée"
 
-#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:450
+#: lib/phoenix_kit_ecommerce/order_email_defaults.ex:521
 #, elixir-autogen, elixir-format
 msgid "Sent to the buyer once per shipment, when the carrier reports the parcel on its way, with the tracking number and link."
 msgstr "Envoyé à l'acheteur une fois par envoi, quand le transporteur signale le colis en route, avec le numéro et le lien de suivi."

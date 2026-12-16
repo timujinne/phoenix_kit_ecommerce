@@ -607,6 +607,22 @@ to the shop.
   that write's transaction), or at `created` for a provider without
   `track/2` (after the write, never failing it). A delivery sends nothing for
   a shipment that is no longer `Shipments.shipped?/1` or not the order's; one already `delivered` when it goes gets the "has been delivered" subject and intro (`{{shipment_delivered}}`), the same kind and mark.
+- **Delivery line.** `{{delivery}}` follows the templates' own "Delivery:"
+  label, so it starts with the bare method name: `"method_name"` on the
+  shipping line; for a line stored before it, the name of the method in
+  `metadata["shipping_method_uuid"]`, else the stored "Shipping: <method>"
+  name with that label taken off (as rendered in the order's
+  `checkout_language`, then in the email's). Then comes a carrier's
+  `destination_label`; otherwise the billing address, or the method's
+  description when the order has no address (a street, postal code or city;
+  the country alone is none). A line flagged `"pickup"` (written by the pickup
+  shipping method feature; an order without the flag falls back to the
+  address or the description) shows the description, where and when to
+  collect the order, instead of the address. A description shown on the
+  delivery line is left off the order table's shipping row, so it is said
+  once, and `{{delivery}}` is the variable every default template carries
+  (the shipped email has no table). An order that skipped shipping shows the
+  billing address alone.
 - **Settings**, through `OrderEmails`: `shop_order_emails_to_buyer` (default on,
   a read error counts as off), `shop_order_email_shipped` (the shipped email
   alone; default on like the other buyer emails, a read error counts as off), `shop_order_email_recipients` (addresses; none
