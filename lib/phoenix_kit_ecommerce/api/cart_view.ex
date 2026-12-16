@@ -315,6 +315,7 @@ defmodule PhoenixKitEcommerce.API.CartView do
         price: shipping_price(shown, cart.currency),
         free: shown.free?,
         pay_on_delivery: shown.pay_on_delivery?,
+        pickup: ShippingMethod.pickup?(method),
         calculated: ShippingMethod.calculated?(method),
         quote_status: Atom.to_string(shown.quote_status)
       }

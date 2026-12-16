@@ -306,6 +306,9 @@ defmodule PhoenixKitEcommerce.API.OrderExport do
         "service" => provider["service"],
         "destination" => destination(metadata["shipping_destination"], contacts?),
         "pay_on_delivery" => metadata["shipping_pay_on_delivery"] == true,
+        # The buyer collects the order, so it may carry no delivery address.
+        # From the order's own line, not the method as it is now.
+        "pickup" => (line && line["pickup"]) == true,
         "amount" => line && amount(line["total"])
       }
     end

@@ -22,6 +22,8 @@ defmodule PhoenixKitEcommerce.ShippingMethod do
   - `tracking_supported` - Tracking available
   - `metadata["pay_on_delivery"]` - The buyer pays the carrier's own rates on
     delivery; the shop charges nothing (see `pay_on_delivery?/1`)
+  - `metadata["pickup"]` - The buyer collects the order, so checkout does
+    not ask for the buyer's address (see `pickup?/1`)
   - `metadata["shipping_provider"]` - Where the price comes from: a shipping
     provider, its services, settings and markup (see `shipping_config/1` and
     `PhoenixKitEcommerce.Shipping.MethodConfig`). Absent means the fixed
@@ -42,6 +44,7 @@ defmodule PhoenixKitEcommerce.ShippingMethod do
   @primary_key {:uuid, UUIDv7, autogenerate: true}
 
   @pay_on_delivery_key "pay_on_delivery"
+  @pickup_key "pickup"
   @shipping_provider_param "shipping_provider"
 
   schema "phoenix_kit_shop_shipping_methods" do
@@ -107,14 +110,16 @@ defmodule PhoenixKitEcommerce.ShippingMethod do
   """
   def changeset(method, attrs, opts \\ []) do
     attrs = normalize_booleans(attrs, [:active, :tracking_supported])
-    {pay_on_delivery, attrs} = pop_pay_on_delivery(attrs)
+    {pay_on_delivery, attrs} = pop_flag(attrs, :pay_on_delivery)
+    {pickup, attrs} = pop_flag(attrs, :pickup)
     {shipping_provider, attrs} = pop_shipping_provider(attrs)
 
     method
     |> cast(attrs, @required_fields ++ @optional_fields)
     |> normalize_countries()
     |> validate_disjoint_countries()
-    |> put_pay_on_delivery(pay_on_delivery)
+    |> put_flag(@pay_on_delivery_key, pay_on_delivery)
+    |> put_flag(@pickup_key, pickup)
     |> put_shipping_provider(shipping_provider, opts)
     |> zero_pay_on_delivery_price()
     |> validate_required(@required_fields)
@@ -250,6 +255,17 @@ defmodule PhoenixKitEcommerce.ShippingMethod do
   def pay_on_delivery?(_), do: false
 
   @doc """
+  Whether the buyer collects the order (`metadata["pickup"]`): checkout then
+  does not require the buyer's address
+  (`PhoenixKitEcommerce.cart_requires_billing_address?/1`).
+
+  `false` for `nil` and an unloaded association, so a cart's
+  `shipping_method` can be passed as is.
+  """
+  def pickup?(%__MODULE__{metadata: %{@pickup_key => true}}), do: true
+  def pickup?(_), do: false
+
+  @doc """
   The provider configuration of the method (`metadata["shipping_provider"]`);
   a method without it is a `"fixed"` provider method. Accepts anything with
   `metadata`, so a cart's `shipping_method` can be passed as is.
@@ -369,18 +385,20 @@ defmodule PhoenixKitEcommerce.ShippingMethod do
       Keyword.has_key?(changeset.errors, :countries) or
         Keyword.has_key?(changeset.errors, :excluded_countries)
 
-  # The admin form submits the flag as a top-level `pay_on_delivery` param:
-  # rendering it as `shipping_method[metadata][pay_on_delivery]` would make
-  # `cast/3` replace the whole metadata map and erase every other key in it.
-  # `:unset` (no param) leaves whatever the metadata already says.
-  defp pop_pay_on_delivery(attrs) when is_map(attrs) do
+  # The admin form submits a flag (`pay_on_delivery`, `pickup`) as a
+  # top-level param: rendering it as `shipping_method[metadata][pickup]` would
+  # make `cast/3` replace the whole metadata map and erase every other key in
+  # it. `:unset` (no param) leaves whatever the metadata already says.
+  defp pop_flag(attrs, key) when is_map(attrs) do
+    string_key = Atom.to_string(key)
+
     cond do
-      Map.has_key?(attrs, :pay_on_delivery) ->
-        {value, attrs} = Map.pop(attrs, :pay_on_delivery)
+      Map.has_key?(attrs, key) ->
+        {value, attrs} = Map.pop(attrs, key)
         {to_boolean(value) == true, attrs}
 
-      Map.has_key?(attrs, @pay_on_delivery_key) ->
-        {value, attrs} = Map.pop(attrs, @pay_on_delivery_key)
+      Map.has_key?(attrs, string_key) ->
+        {value, attrs} = Map.pop(attrs, string_key)
         {to_boolean(value) == true, attrs}
 
       true ->
@@ -388,24 +406,24 @@ defmodule PhoenixKitEcommerce.ShippingMethod do
     end
   end
 
-  defp pop_pay_on_delivery(attrs), do: {:unset, attrs}
+  defp pop_flag(attrs, _key), do: {:unset, attrs}
 
   # Stored only while true, as a real boolean, so a method that never had
   # the flag does not gain a key and a "true" string from a form or import
-  # cannot slip past `pay_on_delivery?/1`'s strict match.
-  defp put_pay_on_delivery(changeset, value) do
+  # cannot slip past the strict match of `pay_on_delivery?/1` or `pickup?/1`.
+  defp put_flag(changeset, key, value) do
     metadata = get_field(changeset, :metadata) || %{}
 
     flag =
       case value do
-        :unset -> to_boolean(Map.get(metadata, @pay_on_delivery_key)) == true
+        :unset -> to_boolean(Map.get(metadata, key)) == true
         flag -> flag
       end
 
     normalized =
       if flag,
-        do: Map.put(metadata, @pay_on_delivery_key, true),
-        else: Map.delete(metadata, @pay_on_delivery_key)
+        do: Map.put(metadata, key, true),
+        else: Map.delete(metadata, key)
 
     if normalized == metadata, do: changeset, else: put_change(changeset, :metadata, normalized)
   end

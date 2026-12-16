@@ -591,6 +591,17 @@ defmodule PhoenixKitEcommerce.API.CartViewTest do
       assert view.totals.shipping == %{amount: "0.00", currency: "USD"}
     end
 
+    test "flag a pickup method, which needs no address from the buyer" do
+      cart = new_cart() |> add!(physical_product!(), 1)
+      pickup = method!(%{"price" => Decimal.new("0"), "pickup" => true})
+      {:ok, _} = Shop.set_cart_shipping(cart, pickup, "DE")
+
+      assert CartView.build(Shop.get_cart(cart.uuid)).shipping.method.pickup == true
+
+      {:ok, _} = Shop.set_cart_shipping(cart, method!(%{}), "DE")
+      assert CartView.build(Shop.get_cart(cart.uuid)).shipping.method.pickup == false
+    end
+
     test "report each limit of the chosen method, in base, current and remaining" do
       cart = new_cart() |> add!(physical_product!(%{"price" => Decimal.new("10.00")}), 1)
 

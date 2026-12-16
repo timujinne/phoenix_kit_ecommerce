@@ -159,7 +159,8 @@ defmodule PhoenixKitEcommerce.Web.ShippingMethodForm do
             "slug" => method.slug,
             "active" => method.active,
             "provider" => ShippingMethod.shipping_config(method).provider,
-            "pay_on_delivery" => ShippingMethod.pay_on_delivery?(method)
+            "pay_on_delivery" => ShippingMethod.pay_on_delivery?(method),
+            "pickup" => ShippingMethod.pickup?(method)
           }
         )
 
@@ -185,7 +186,8 @@ defmodule PhoenixKitEcommerce.Web.ShippingMethodForm do
             "slug" => method.slug,
             "active" => method.active,
             "provider" => ShippingMethod.shipping_config(method).provider,
-            "pay_on_delivery" => ShippingMethod.pay_on_delivery?(method)
+            "pay_on_delivery" => ShippingMethod.pay_on_delivery?(method),
+            "pickup" => ShippingMethod.pickup?(method)
           }
         )
 
@@ -439,6 +441,21 @@ defmodule PhoenixKitEcommerce.Web.ShippingMethodForm do
                   )}
                 </p>
               </div>
+
+              <div class="fieldset">
+                <.checkbox
+                  id="shipping-method-pickup"
+                  name="shipping_method[pickup]"
+                  checked={@pickup}
+                >
+                  <span class="font-medium">{gettext("Pickup by the customer")}</span>
+                </.checkbox>
+                <p class="text-sm text-base-content/60 mt-1">
+                  {gettext(
+                    "The customer collects the order, so checkout does not ask for their address. Say where and when to collect it in the description: the order and its emails show it."
+                  )}
+                </p>
+              </div>
             </div>
           </div>
 
@@ -642,6 +659,7 @@ defmodule PhoenixKitEcommerce.Web.ShippingMethodForm do
     socket
     |> assign(:changeset, changeset)
     |> assign(:pay_on_delivery, pay_on_delivery)
+    |> assign(:pickup, ShippingMethod.pickup?(Ecto.Changeset.apply_changes(changeset)))
     |> assign(:form, to_form(changeset))
   end
 

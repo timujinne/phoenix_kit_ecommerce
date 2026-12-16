@@ -2768,6 +2768,29 @@ defmodule PhoenixKitEcommerce do
     cart |> cart_items_loaded() |> items_require_shipping?()
   end
 
+  @doc """
+  Whether checkout must collect the buyer's address for the cart: a line
+  needs shipping (`cart_requires_shipping?/1`) and the selected shipping
+  method is not a pickup (`ShippingMethod.pickup?/1`).
+
+  No method selected, or one that is not flagged, needs the address. The name,
+  the country and the phone setting are not affected.
+  """
+  def cart_requires_billing_address?(%Cart{} = cart) do
+    cart_requires_shipping?(cart) and not pickup_shipping?(cart)
+  end
+
+  defp pickup_shipping?(%Cart{shipping_method_uuid: nil}), do: false
+
+  defp pickup_shipping?(%Cart{
+         shipping_method_uuid: uuid,
+         shipping_method: %ShippingMethod{uuid: uuid} = method
+       }),
+       do: ShippingMethod.pickup?(method)
+
+  defp pickup_shipping?(%Cart{shipping_method_uuid: uuid}),
+    do: uuid |> get_shipping_method() |> ShippingMethod.pickup?()
+
   defp cart_items_loaded(%Cart{items: items}) when is_list(items), do: items
 
   defp cart_items_loaded(%Cart{uuid: uuid}) do
@@ -6704,10 +6727,24 @@ defmodule PhoenixKitEcommerce do
     _ -> {:error, :payment_option_unavailable}
   end
 
+  @doc """
+  The billing check `convert_cart_to_order/2` applies, asked ahead of it:
+  `:ok`, or `{:error, {:billing_incomplete, missing}}` for the details it would
+  refuse. `opts` as for that function (`:billing_data` or
+  `:billing_profile_uuid`); nothing is written.
+  """
+  @spec check_billing_completeness(Cart.t(), keyword()) ::
+          :ok | {:error, term()}
+  def check_billing_completeness(%Cart{} = cart, opts) do
+    validate_billing_completeness(%{cart | items: cart_items_loaded(cart)}, opts)
+  end
+
   # A cart with a shippable line needs a deliverable address — enforced in
   # the CONTEXT, because the LiveView's completeness check lives on the
   # review step and a crafted confirm_order event skips it, and because
   # saved billing profiles were never required to carry an address at all.
+  # A pickup method (`ShippingMethod.pickup?/1`) needs no address: the buyer
+  # collects the order, so only who is buying is asked for.
   #
   # A cart that ships nothing needs no address, but a payment option flagged
   # `requires_billing_profile` still needs to know who is paying: the same
@@ -6724,11 +6761,13 @@ defmodule PhoenixKitEcommerce do
   defp validate_billing_completeness(%Cart{} = cart, opts) do
     phone? = require_phone_at_checkout?()
 
+    ships? = items_require_shipping?(cart.items)
+
     cond do
-      items_require_shipping?(cart.items) ->
+      ships? and not pickup_shipping?(cart) ->
         validate_billing_details(opts, :address, phone?)
 
-      payment_option_requires_billing?(cart) ->
+      ships? or payment_option_requires_billing?(cart) ->
         validate_billing_details(opts, :identity, phone?)
 
       phone? and billing_details_given?(opts) ->
@@ -6941,7 +6980,10 @@ defmodule PhoenixKitEcommerce do
             # and invoice/receipt pages show the explaining description next
             # to the 0.00, its plain-text email part prints no description,
             # and its admin order edit rebuilds lines without this key.
-            "pay_on_delivery" => pay_on_delivery?
+            "pay_on_delivery" => pay_on_delivery?,
+            # The buyer collects the order: no address of theirs is where it
+            # goes, and the order may carry none.
+            "pickup" => ShippingMethod.pickup?(cart.shipping_method)
           }
           |> Map.merge(shipping_line_details(cart))
         ]
@@ -7269,11 +7311,14 @@ defmodule PhoenixKitEcommerce do
     _ -> %{"payment_option_uuid" => uuid}
   end
 
+  # A field left blank is left out, not stored as "": billing's order and
+  # invoice pages test an address field for presence, and "" would print the
+  # separators around nothing (a pickup order may carry no address at all).
   defp clean_billing_data(data) when is_map(data) do
     data
-    |> Enum.reject(fn {key, _value} ->
+    |> Enum.reject(fn {key, value} ->
       key_str = if is_atom(key), do: Atom.to_string(key), else: key
-      String.starts_with?(key_str, "_unused_")
+      String.starts_with?(key_str, "_unused_") or blank_field?(value)
     end)
     |> Map.new()
   end

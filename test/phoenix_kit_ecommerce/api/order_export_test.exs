@@ -357,6 +357,17 @@ defmodule PhoenixKitEcommerce.API.OrderExportTest do
       assert method_id == method.uuid
     end
 
+    test "says whether the buyer collects the order, from the order's own shipping line" do
+      pickup = Map.put(shipping_line("0"), "pickup", true)
+
+      assert OrderExport.serialize(order!(%{"line_items" => [pickup]}))["shipping"]["pickup"] ==
+               true
+
+      assert OrderExport.serialize(order!(%{"line_items" => [shipping_line()]}))["shipping"][
+               "pickup"
+             ] == false
+    end
+
     test "the buyer's delivery address goes with the contacts only; the pickup point is public" do
       courier =
         order!(%{

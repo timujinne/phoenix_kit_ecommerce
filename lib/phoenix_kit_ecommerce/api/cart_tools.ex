@@ -311,7 +311,7 @@ defmodule PhoenixKitEcommerce.API.CartTools do
       audience: :public,
       title: "Shipping options",
       description:
-        "Every active shipping method for this cart and a destination country (ISO 3166-1 alpha-2, e.g. DE): price, whether it is free or pay-on-delivery, " <>
+        "Every active shipping method for this cart and a destination country (ISO 3166-1 alpha-2, e.g. DE): price, whether it is free, pay-on-delivery or a pickup (the buyer collects the order, and checkout asks no address), " <>
           "estimated days, whether it is available, and when it is not, why (country_not_served, order_below_minimum, order_above_maximum, weight_below_minimum, weight_above_maximum). " <>
           "A method with calculated: true is priced by a carrier after the buyer has chosen a destination on the site, so it has no price here.",
       input_schema:

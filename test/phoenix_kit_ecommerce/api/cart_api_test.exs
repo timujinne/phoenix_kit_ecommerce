@@ -680,6 +680,20 @@ defmodule PhoenixKitEcommerce.API.CartApiTest do
       assert by_id[open.uuid]["price"] == %{"amount" => "4.00", "currency" => "USD"}
     end
 
+    test "options flag a pickup method", %{physical: physical} do
+      token = new_cart_token()
+      {200, _, _} = write(token, [{physical, 1}])
+      pickup = method!(%{"name" => "Store", "pickup" => true})
+      courier = method!(%{"name" => "Courier"})
+
+      assert {200, %{"methods" => methods}, _} =
+               call("shop.get_shipping_options", %{"cart_token" => token, "country" => "DE"})
+
+      by_id = Map.new(methods, &{&1["id"], &1})
+      assert by_id[pickup.uuid]["pickup"] == true
+      assert by_id[courier.uuid]["pickup"] == false
+    end
+
     test "a method whose stored list is lower case still serves the country", %{
       physical: physical
     } do

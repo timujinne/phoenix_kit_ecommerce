@@ -398,16 +398,27 @@ defmodule PhoenixKitEcommerce.OrderEmailDefaults do
     |> Enum.join(" ")
   end
 
+  # A street, a postal code or a city; the country alone is no address (a
+  # pickup order's buyer gives none), and is shown only after one of them.
   defp address(snapshot) do
-    [
-      snapshot["address_line1"],
-      snapshot["address_line2"],
-      snapshot["postal_code"],
-      snapshot["city"],
-      snapshot["country"]
-    ]
-    |> Enum.reject(&(&1 in [nil, ""]))
-    |> Enum.join(", ")
+    lines =
+      Enum.reject(
+        [
+          snapshot["address_line1"],
+          snapshot["address_line2"],
+          snapshot["postal_code"],
+          snapshot["city"]
+        ],
+        &(&1 in [nil, ""])
+      )
+
+    case lines do
+      [] ->
+        ""
+
+      lines ->
+        (lines ++ [snapshot["country"]]) |> Enum.reject(&(&1 in [nil, ""])) |> Enum.join(", ")
+    end
   end
 
   # -- preview ----------------------------------------------------------------

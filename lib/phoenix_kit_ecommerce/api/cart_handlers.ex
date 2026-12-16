@@ -254,6 +254,7 @@ defmodule PhoenixKitEcommerce.API.CartHandlers do
         price: if(calculated?, do: nil, else: CartMoney.new(shown.price, candidate.currency)),
         free: shown.free?,
         pay_on_delivery: shown.pay_on_delivery?,
+        pickup: ShippingMethod.pickup?(method),
         calculated: calculated?,
         estimated_days: estimated_days(method),
         available: available?,
